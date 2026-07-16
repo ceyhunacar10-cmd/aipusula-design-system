@@ -1,0 +1,291 @@
+"use client";
+
+import React, { forwardRef, useState, useId, useRef } from "react";
+import { motion } from "framer-motion";
+import { motionTokens } from "@/tokens/motion";
+
+export type InputVariant = "default" | "filled" | "ghost";
+export type InputSize = "sm" | "md" | "lg";
+
+export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
+  variant?: InputVariant;
+  size?: InputSize;
+  type?: "text" | "password" | "email" | "number" | "search" | "tel" | "url";
+  label?: string;
+  helperText?: string;
+  errorMessage?: string;
+  successMessage?: string;
+  isRequired?: boolean;
+  optionalText?: string;
+  isLoading?: boolean;
+  isDisabled?: boolean;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  isClearable?: boolean;
+  onClear?: () => void;
+  isPasswordToggleable?: boolean;
+  clearButtonAriaLabel?: string;
+}
+
+export const Input = forwardRef<HTMLInputElement, InputProps>(({
+  id: userProvidedId,
+  variant = "default",
+  size = "md",
+  type = "text",
+  label,
+  helperText,
+  errorMessage,
+  successMessage,
+  isRequired = false,
+  optionalText = "(optional)",
+  isLoading = false,
+  isDisabled = false,
+  leftIcon,
+  rightIcon,
+  isClearable = false,
+  onClear,
+  isPasswordToggleable = true,
+  clearButtonAriaLabel = "Clear input value",
+  className = "",
+  value,
+  defaultValue,
+  onChange,
+  disabled,
+  readOnly,
+  ...props
+}, ref) => {
+  const generatedId = useId();
+  const inputId = userProvidedId || generatedId;
+  const helperId = `${inputId}-helper`;
+  const errorId = `${inputId}-error`;
+  const successId = `${inputId}-success`;
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [internalValue, setInternalValue] = useState(defaultValue || value || "");
+
+  const isControlled = value !== undefined;
+  const initialIsControlled = useRef(isControlled).current;
+
+  // Lead Dev Güvenlik Kontrolü: Controlled / Uncontrolled geçiş uyarısı
+  if (process.env.NODE_ENV !== "production") {
+    if (initialIsControlled !== isControlled) {
+      console.warn("[AIPUSULA Design System]: Input component changed from controlled to uncontrolled or vice-versa.");
+    }
+  }
+
+  const currentValue = isControlled ? value : internalValue;
+  const hasValue = currentValue !== undefined && currentValue !== "" && currentValue !== null;
+
+  const effectiveDisabled = isDisabled || isLoading || disabled;
+  const isInvalid = Boolean(errorMessage);
+  const isSuccess = Boolean(successMessage) && !isInvalid;
+
+  const actualType = type === "password" && isPasswordToggleable && showPassword ? "text" : type;
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!isControlled) {
+      setInternalValue(e.target.value);
+    }
+    onChange?.(e);
+  };
+
+  const handleClearClick = () => {
+    onClear?.();
+    if (!isControlled) {
+      const syntheticEvent = {
+        target: { value: "" },
+      } as React.ChangeEvent<HTMLInputElement>;
+      setInternalValue("");
+      onChange?.(syntheticEvent);
+    }
+  };
+
+  // --- Variant Stil Haritası (Sıfır Fallback, %100 Token Tabanlı) ---
+  const variantStyles: Record<InputVariant, string> = {
+    default: `
+      bg-[var(--bg-surface)] 
+      border border-[var(--border-default)]
+      hover:border-[var(--border-hover,var(--primary))]
+      shadow-[var(--shadow-2xs)]
+    `,
+    filled: `
+      bg-[var(--bg-surface-hover)] 
+      border border-transparent
+      hover:bg-[var(--bg-surface-active)]
+    `,
+    ghost: `
+      bg-transparent 
+      border border-transparent 
+      hover:bg-[var(--bg-surface-hover)]
+    `,
+  };
+
+  // --- Boyut Haritası (Spacing Token Entegreli) ---
+  const sizeStyles: Record<InputSize, string> = {
+    sm: "h-[var(--space-8)] px-[var(--space-3)] text-xs",
+    md: "h-[var(--space-10)] px-[var(--space-3.5)] text-sm",
+    lg: "h-[var(--space-12)] px-[var(--space-4)] text-base",
+  };
+
+  const paddingLeftStyles = leftIcon ? "pl-[var(--space-9)]" : "";
+  const hasRightElement = rightIcon || (isClearable && hasValue && !effectiveDisabled && !readOnly) || (type === "password" && isPasswordToggleable);
+  const paddingRightStyles = hasRightElement ? "pr-[var(--space-10)]" : "";
+
+  const describedBy = [
+    helperText ? helperId : undefined,
+    errorMessage ? errorId : undefined,
+    successMessage ? successId : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return (
+    <div className="w-full flex flex-col gap-[var(--space-1.5)] select-none">
+      {/* 1. Label Alanı */}
+      {label && (
+        <div className="flex items-center justify-between">
+          <label
+            htmlFor={inputId}
+            className="text-xs font-medium text-[var(--text-primary)] cursor-pointer"
+          >
+            {label}
+            {isRequired && <span className="text-[var(--error)] ml-0.5">*</span>}
+          </label>
+          {!isRequired && optionalText && (
+            <span className="text-[var(--text-muted)] text-[11px]">{optionalText}</span>
+          )}
+        </div>
+      )}
+
+      {/* 2. Input Konteyner Katmanı */}
+      <div className="relative flex items-center w-full">
+        {leftIcon && (
+          <span className="absolute left-[var(--space-3)] text-[var(--text-muted)] pointer-events-none flex items-center justify-center">
+            {leftIcon}
+          </span>
+        )}
+
+        <motion.input
+          ref={ref}
+          id={inputId}
+          type={actualType}
+          disabled={effectiveDisabled}
+          readOnly={readOnly}
+          required={isRequired}
+          aria-invalid={isInvalid}
+          aria-required={isRequired}
+          aria-disabled={effectiveDisabled}
+          aria-busy={isLoading}
+          aria-describedby={describedBy || undefined}
+          aria-errormessage={isInvalid ? errorId : undefined}
+          value={currentValue}
+          onChange={handleChange}
+          whileFocus={{ scale: motionTokens.scale.focus }}
+          transition={{
+            duration: motionTokens.duration.fast,
+            ease: motionTokens.ease.standard,
+          }}
+          className={`
+            w-full font-normal rounded-[var(--radius-md)] text-[var(--text-primary)]
+            placeholder:text-[var(--text-muted)]
+            focus-visible:outline-none 
+            focus-visible:ring-[var(--focus-ring-width)] 
+            focus-visible:ring-[var(--primary)] 
+            focus-visible:ring-offset-[var(--focus-ring-offset)]
+            disabled:opacity-[var(--opacity-disabled)] disabled:cursor-not-allowed
+            read-only:bg-[var(--bg-surface-hover)] read-only:cursor-default
+            transition-colors will-change-transform
+            ${isInvalid ? "!border-[var(--error)] focus-visible:ring-[var(--error)]" : ""}
+            ${isSuccess ? "!border-[var(--success)] focus-visible:ring-[var(--success)]" : ""}
+            ${variantStyles[variant]}
+            ${sizeStyles[size]}
+            ${paddingLeftStyles}
+            ${paddingRightStyles}
+            ${className}
+          `}
+          style={{
+            transitionDuration: "var(--duration-fast)",
+            transitionTimingFunction: "var(--ease-standard)",
+          }}
+          {...props}
+        />
+
+        {/* Sağ Elementler */}
+        <div className="absolute right-[var(--space-3)] flex items-center gap-[var(--space-1.5)] text-[var(--text-muted)]">
+          {isLoading && (
+            <span 
+              className="h-4 w-4 text-[var(--primary)] inline-block"
+              style={{ animation: "var(--animation-spin)" }}
+            >
+              <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+              </svg>
+            </span>
+          )}
+
+          {!isLoading && isClearable && hasValue && !effectiveDisabled && !readOnly && (
+            <button
+              type="button"
+              onClick={handleClearClick}
+              aria-label={clearButtonAriaLabel}
+              className="hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          )}
+
+          {!isLoading && type === "password" && isPasswordToggleable && (
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-pressed={showPassword}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="hover:text-[var(--text-primary)] transition-colors focus-visible:outline-none"
+            >
+              {showPassword ? (
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                </svg>
+              ) : (
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              )}
+            </button>
+          )}
+
+          {!isLoading && rightIcon && type !== "password" && (
+            <span className="pointer-events-none flex items-center justify-center">{rightIcon}</span>
+          )}
+        </div>
+      </div>
+
+      {/* 3. Mesaj Alanları */}
+      {(helperText || errorMessage || successMessage) && (
+        <div className="flex items-center text-xs">
+          {errorMessage && (
+            <span id={errorId} className="text-[var(--error)] font-medium">
+              {errorMessage}
+            </span>
+          )}
+          {successMessage && !errorMessage && (
+            <span id={successId} className="text-[var(--success)] font-medium">
+              {successMessage}
+            </span>
+          )}
+          {helperText && !errorMessage && !successMessage && (
+            <span id={helperId} className="text-[var(--text-muted)]">
+              {helperText}
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+});
+
+Input.displayName = "Input";
