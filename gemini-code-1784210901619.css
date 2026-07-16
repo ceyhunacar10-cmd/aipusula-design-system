@@ -1,0 +1,112 @@
+@layer theme {
+  :root {
+    /* =========================================
+       6. MOTION TOKENS (Hareket ve Akıcılık Dili)
+       ========================================= */
+
+       /* --- Duration Tokens --- */
+       --duration-instant: 75ms;   /* Anlık mikro-etkileşimler, toggle'lar */
+       --duration-fast: 150ms;     /* Hover, click gibi hızlı geri bildirimler */
+       --duration-normal: 300ms;   /* Standart geçişler (Dropdown, Modal açılış) */
+       --duration-slow: 500ms;     /* Büyük blok hareketleri */
+       --duration-extra-slow: 800ms; /* Sinematik hero reveal animasyonları */
+
+       /* --- Easing Tokens --- */
+       --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+       --ease-emphasized: cubic-bezier(0.3, 0, 0.1, 1);
+       --ease-decelerate: cubic-bezier(0, 0, 0.2, 1); 
+       --ease-accelerate: cubic-bezier(0.4, 0, 1, 1); 
+       --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+
+       /* --- Scale & Rotate Tokens --- */
+       --scale-hover: 1.02;        
+       --scale-press: 0.97;        
+       --scale-focus: 1.01;        
+       --rotate-hover: 1deg;
+
+       /* --- Opacity Tokens --- */
+       --opacity-fade-in: 1;
+       --opacity-fade-out: 0;
+       --opacity-disabled: 0.4;
+       --opacity-muted: 0.7;
+
+       /* --- Backdrop Blur Tokens --- */
+       --backdrop-blur-sm: 8px;
+       --backdrop-blur-md: 16px;
+       --backdrop-blur-lg: 24px;
+       --backdrop-blur-xl: 40px;
+
+       /* --- Motion Presets (Spacing Modülünden Türetildi) --- */
+       --translate-y-enter: 0px;
+       --translate-y-exit: var(--space-2); /* 8px - Spacing modülüyle tam matematiksel uyum */
+       --translate-x-enter: 0px;
+       --translate-x-exit: var(--space-2); /* 8px */
+
+       /* --- Animation Reference Tokens (Namespace Eşlemesi) --- */
+       --animation-fade: aipusula-fade var(--duration-normal) var(--ease-standard);
+       --animation-slide-up: aipusula-slide-up var(--duration-normal) var(--ease-decelerate);
+       --animation-slide-down: aipusula-slide-down var(--duration-normal) var(--ease-decelerate);
+       --animation-scale: aipusula-scale-up var(--duration-normal) var(--ease-spring);
+       --animation-spin: aipusula-spin 1s linear infinite;
+  }
+}
+
+/* =========================================
+   KEYFRAME ANIMATIONS (Namespace ile Güvenceye Alındı)
+   ========================================= */
+@keyframes aipusula-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aipusula-slide-up {
+  from { 
+    opacity: 0; 
+    transform: translateY(var(--translate-y-exit)); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(var(--translate-y-enter)); 
+  }
+}
+
+@keyframes aipusula-slide-down {
+  from { 
+    opacity: 0; 
+    transform: translateY(calc(var(--translate-y-exit) * -1)); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(var(--translate-y-enter)); 
+  }
+}
+
+@keyframes aipusula-scale-up {
+  from { 
+    opacity: 0; 
+    transform: scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes aipusula-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================
+   ACCESSIBILITY: REDUCED MOTION SUPPORT
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
