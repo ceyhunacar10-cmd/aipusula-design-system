@@ -1,0 +1,31 @@
+@layer theme {
+  :root {
+    /* =========================================
+       7. Z-INDEX LAYERING TOKENS (Legendary Katman Hiyerarşisi)
+       ========================================= */
+       --z-hide: -1;         /* Arkada gizlenen elemanlar */
+       --z-auto: auto;       /* Varsayılan tarayıcı akış davranışı */
+       --z-base: 0;          /* Normal akış elemanları */
+       --z-elevated: 10;     /* Hafif yükseltilmiş yüzeyler (Card hover vb.) */
+       --z-sticky: 100;      /* Sabit Navbar / Header */
+       --z-dropdown: 200;    /* Açılır menüler, select elemanları */
+       --z-backdrop: 290;    /* Modallar ve drawer'lar altındaki karartma katmanı */
+       --z-overlay: 300;     /* Genel ekran örtüleri */
+       --z-drawer: 350;      /* Yan çekmeceler (Drawer menüleri) */
+       --z-modal: 400;       /* Dialog ve modal pencereleri */
+       --z-popover: 500;     /* Popover bileşenleri */
+       --z-toast: 600;       /* Bildirim ve alert mesajları */
+       --z-tooltip: 700;     /* Tooltip'ler */
+       --z-skip-link: 800;   /* Erişilebilirlik için "Skip to content" bağlantıları */
+       --z-max: 9999;        /* Kritik sistem uyarıları / Developer overlay */
+
+    /* =========================================
+       8. BREAKPOINT TOKENS (Tailwind v4 Uyumlu Responsive Ölçek)
+       ========================================= */
+       --breakpoint-sm: 640px;   /* Küçük tabletler / Büyük telefonlar */
+       --breakpoint-md: 768px;   /* Standart tabletler (iPad vb.) */
+       --breakpoint-lg: 1024px;  /* Küçük dizüstü bilgisayarlar (Laptop) */
+       --breakpoint-xl: 1280px;  /* Standart masaüstü ekranlar */
+       --breakpoint-2xl: 1536px; /* Ultra geniş ekranlar (Ultra Wide) */
+  }
+}
