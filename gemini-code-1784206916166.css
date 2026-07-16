@@ -1,0 +1,34 @@
+@layer theme {
+  :root {
+    /* 1. COLOR & THEME TOKENS (Tamamlandı) */
+    /* 2. TYPOGRAPHY TOKENS (Tamamlandı) */
+    /* 3. SPACING & LAYOUT TOKENS (Tamamlandı) */
+    /* 4. BORDER & RADIUS TOKENS (Tamamlandı) */
+    /* 5. SHADOW TOKENS (Tamamlandı) */
+    /* 6. MOTION TOKENS (Tamamlandı) */
+
+    /* =========================================
+       7. Z-INDEX TOKENS (Katman Hiyerarşisi)
+       ========================================= */
+    --z-hide: -1;
+    --z-base: 0;
+    --z-docked: 10;        /* Yapışkan header, sidebar */
+    --z-dropdown: 1000;    /* Açılır menüler */
+    --z-sticky: 1100;      /* Sayfa içi yapışkan sekmeler */
+    --z-overlay: 1200;     /* Modal arkaplan karartması (Backdrop) */
+    --z-modal: 1300;       /* Pop-up'lar, Modallar */
+    --z-popover: 1400;     /* Tooltip benzeri bilgi kutucukları */
+    --z-toast: 1500;       /* Bildirimler (Snackbars) */
+    --z-tooltip: 1600;     /* En üstte kalması gereken ipucu metinleri */
+
+    /* =========================================
+       8. BREAKPOINT TOKENS (Responsive Yapı)
+       ========================================= */
+    /* Tailwind v4'te --breakpoint-* kullanımı media query'leri otomatik oluşturur */
+    --breakpoint-sm: 40rem;  /* 640px - Mobil Yatay */
+    --breakpoint-md: 48rem;  /* 768px - Tablet */
+    --breakpoint-lg: 64rem;  /* 1024px - Küçük Laptop */
+    --breakpoint-xl: 80rem;  /* 1280px - Masaüstü */
+    --breakpoint-2xl: 96rem; /* 1536px - Geniş Ekranlar */
+  }
+}
