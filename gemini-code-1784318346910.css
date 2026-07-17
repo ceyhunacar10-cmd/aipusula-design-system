@@ -1,0 +1,27 @@
+@layer theme {
+  :root {
+    /* =========================================
+       15. LAYOUT TOKENS
+       ========================================= */
+
+    /* Container & Content Widths */
+    --layout-container-max-width: var(--breakpoint-xl);
+    --layout-content-max-width: var(--breakpoint-lg);
+    --layout-sidebar-width: var(--spacing-80);
+
+    /* Structural Heights */
+    --layout-header-height: var(--spacing-16);
+    --layout-footer-height: var(--spacing-20);
+
+    /* Spacing & Gaps */
+    --layout-section-spacing: var(--spacing-16);
+    --layout-grid-gap: var(--spacing-6);
+    --layout-stack-gap: var(--spacing-4);
+    --layout-inline-gap: var(--spacing-3);
+
+    /* Padding Systems */
+    --layout-panel-padding: var(--spacing-6);
+    --layout-page-padding: var(--spacing-6);
+    --layout-content-padding: var(--spacing-6);
+  }
+}
