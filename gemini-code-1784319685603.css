@@ -1,0 +1,25 @@
+@layer theme {
+  :root {
+    /* =========================================
+       28. AI TOKENS
+       ========================================= */
+
+    /* AI Chat Tokens */
+    --ai-chat-bg: var(--surface-default);
+    --ai-chat-fg: var(--text-primary);
+
+    /* AI Prompt Tokens */
+    --ai-prompt-bg: var(--surface-subtle);
+    --ai-prompt-border: var(--border-default);
+    --ai-prompt-fg: var(--text-primary);
+
+    /* AI State & Message Tokens */
+    --ai-thinking-indicator-color: var(--semantic-primary);
+    --ai-message-border: var(--border-subtle);
+
+    /* AI Agent Badge & Highlight Tokens */
+    --ai-agent-badge-bg: var(--surface-muted);
+    --ai-agent-badge-fg: var(--text-secondary);
+    --ai-highlight-color: var(--semantic-primary);
+  }
+}
