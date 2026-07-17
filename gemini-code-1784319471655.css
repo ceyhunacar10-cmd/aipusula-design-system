@@ -1,0 +1,25 @@
+@layer theme {
+  :root {
+    /* =========================================
+       26. NOTIFICATION TOKENS
+       ========================================= */
+
+    /* Notification Item & Container Tokens */
+    --notification-bg: var(--surface-default);
+    --notification-fg: var(--text-primary);
+    --notification-border: var(--border-default);
+    --notification-hover-bg: var(--surface-interactive-hover);
+    --notification-unread-bg: var(--surface-subtle);
+
+    /* Notification Badge Tokens */
+    --notification-badge-bg: var(--semantic-primary);
+    --notification-badge-fg: var(--text-inverse);
+
+    /* Notification Counter Tokens */
+    --notification-counter-bg: var(--semantic-primary);
+    --notification-counter-fg: var(--text-inverse);
+
+    /* Notification Indicator Token */
+    --notification-indicator-color: var(--semantic-primary);
+  }
+}
