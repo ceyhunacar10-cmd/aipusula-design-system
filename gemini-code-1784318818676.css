@@ -1,0 +1,26 @@
+@layer theme {
+  :root {
+    /* =========================================
+       19. ACCESSIBILITY TOKENS
+       ========================================= */
+
+    /* Focus Ring & Outline Tokens (WCAG 2.2 Compliant) */
+    --accessibility-focus-ring-color: var(--focus-ring-color);
+    --accessibility-focus-ring-width: var(--focus-ring-width);
+    --accessibility-focus-ring-style: var(--focus-ring-style);
+    --accessibility-focus-ring-offset: var(--focus-ring-offset);
+    --accessibility-focus-ring-radius: var(--focus-ring-radius);
+    --accessibility-focus-visible-outline: var(--accessibility-focus-ring-width) var(--accessibility-focus-ring-style) var(--accessibility-focus-ring-color);
+
+    /* State & Interaction Accessibility */
+    --accessibility-disabled-opacity: var(--interaction-opacity-disabled);
+
+    /* High Contrast Mode Tokens */
+    --accessibility-high-contrast-bg: var(--surface-default);
+    --accessibility-high-contrast-fg: var(--text-primary);
+
+    /* Text Selection Accessibility Tokens */
+    --accessibility-selection-bg: var(--semantic-primary);
+    --accessibility-selection-fg: var(--text-inverse);
+  }
+}
