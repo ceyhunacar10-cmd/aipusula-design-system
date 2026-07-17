@@ -1,0 +1,23 @@
+@layer theme {
+  :root {
+    /* =========================================
+       30. PLATFORM TOKENS
+       ========================================= */
+
+    /* Platform Surface & Structure Tokens */
+    --platform-surface-bg: var(--surface-default);
+    --platform-surface-fg: var(--text-primary);
+    --platform-border: var(--border-default);
+
+    /* Platform Interaction Tokens */
+    --platform-hover-bg: var(--surface-interactive-hover);
+    --platform-active-bg: var(--surface-interactive-active);
+    --platform-focus-ring-color: var(--focus-ring-color);
+
+    /* Platform State Tokens */
+    --platform-disabled-fg: var(--text-disabled);
+    --platform-selection-bg: var(--semantic-primary);
+    --platform-selection-fg: var(--text-inverse);
+    --platform-accent-color: var(--semantic-primary);
+  }
+}
