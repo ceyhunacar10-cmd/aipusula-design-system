@@ -1,0 +1,33 @@
+@layer theme {
+  :root {
+    /* =========================================
+       18. FEEDBACK TOKENS
+       ========================================= */
+
+    /* Alert Feedback Tokens */
+    --feedback-alert-bg: var(--surface-subtle);
+    --feedback-alert-fg: var(--text-primary);
+    --feedback-alert-border: var(--border-default);
+
+    /* Badge Feedback Tokens */
+    --feedback-badge-bg: var(--surface-muted);
+    --feedback-badge-fg: var(--text-secondary);
+
+    /* Toast Feedback Tokens */
+    --feedback-toast-bg: var(--surface-elevated);
+    --feedback-toast-fg: var(--text-primary);
+    --feedback-toast-border: var(--border-default);
+
+    /* Banner Feedback Tokens */
+    --feedback-banner-bg: var(--surface-subtle);
+    --feedback-banner-fg: var(--text-primary);
+    --feedback-banner-border: var(--border-default);
+
+    /* Loading & Progress Tokens */
+    --feedback-loading-color: var(--semantic-primary);
+
+    /* Skeleton Loading Tokens */
+    --feedback-skeleton-bg: var(--surface-muted);
+    --feedback-skeleton-highlight: var(--surface-interactive-hover);
+  }
+}
