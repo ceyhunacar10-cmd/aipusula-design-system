@@ -1,0 +1,25 @@
+@layer theme {
+  :root {
+    /* =========================================
+       27. COMMERCE TOKENS
+       ========================================= */
+
+    /* Price Tokens */
+    --commerce-price-color: var(--text-primary);
+    --commerce-price-original-color: var(--text-muted);
+    --commerce-price-discount-color: var(--semantic-destructive);
+
+    /* Discount Badge Tokens */
+    --commerce-discount-badge-bg: var(--semantic-destructive);
+    --commerce-discount-badge-fg: var(--text-inverse);
+
+    /* Rating Tokens */
+    --commerce-rating-star-color: var(--semantic-warning);
+    --commerce-rating-fg: var(--text-secondary);
+
+    /* Stock Status Tokens */
+    --commerce-stock-available-color: var(--semantic-success);
+    --commerce-stock-low-color: var(--semantic-warning);
+    --commerce-stock-out-color: var(--text-disabled);
+  }
+}
