@@ -1,0 +1,31 @@
+@layer theme {
+  :root {
+    /* =========================================
+       10. STATE TOKENS
+       ========================================= */
+
+    /* Success State Tokens */
+    --state-success-bg: var(--color-emerald-50);
+    --state-success-fg: var(--color-emerald-700);
+    --state-success-border: var(--color-emerald-300);
+    --state-success-ring: var(--color-emerald-500);
+
+    /* Warning State Tokens */
+    --state-warning-bg: var(--color-amber-50);
+    --state-warning-fg: var(--color-amber-700);
+    --state-warning-border: var(--color-amber-300);
+    --state-warning-ring: var(--color-amber-500);
+
+    /* Error / Danger State Tokens */
+    --state-error-bg: var(--color-rose-50);
+    --state-error-fg: var(--color-rose-700);
+    --state-error-border: var(--color-rose-300);
+    --state-error-ring: var(--color-rose-500);
+
+    /* Info State Tokens */
+    --state-info-bg: var(--color-blue-50);
+    --state-info-fg: var(--color-blue-700);
+    --state-info-border: var(--color-blue-300);
+    --state-info-ring: var(--color-blue-500);
+  }
+}
