@@ -1,0 +1,42 @@
+@layer theme {
+  :root {
+    /* =========================================
+       9. INTERACTION TOKENS
+       ========================================= */
+
+    /* Focus Ring System (WCAG 2.2 Compliant) */
+    --focus-ring-color: var(--color-brand-500, #2563eb);
+    --focus-ring-width: 0.125rem; /* 2px */
+    --focus-ring-style: solid;
+    --focus-ring-offset: 0.125rem; /* 2px */
+    --focus-ring-radius: var(--radius-md, 0.375rem);
+    --focus-ring-opacity: 1;
+
+    /* Interactive State Opacities */
+    --interaction-opacity-hover: 0.8;
+    --interaction-opacity-active: 0.95;
+    --interaction-opacity-disabled: 0.5;
+
+    /* Cursor Tokens */
+    --cursor-default: default;
+    --cursor-pointer: pointer;
+    --cursor-text: text;
+    --cursor-move: move;
+    --cursor-wait: wait;
+    --cursor-progress: progress;
+    --cursor-help: help;
+    --cursor-not-allowed: not-allowed;
+    --cursor-grab: grab;
+    --cursor-grabbing: grabbing;
+
+    /* Pointer Events Tokens */
+    --pointer-events-auto: auto;
+    --pointer-events-none: none;
+
+    /* User Select Tokens */
+    --user-select-auto: auto;
+    --user-select-none: none;
+    --user-select-text: text;
+    --user-select-all: all;
+  }
+}
