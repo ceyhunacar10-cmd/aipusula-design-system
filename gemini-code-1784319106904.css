@@ -1,0 +1,21 @@
+@layer theme {
+  :root {
+    /* =========================================
+       23. ICON TOKENS
+       ========================================= */
+
+    /* Core Icon Color Tokens */
+    --icon-color-default: var(--icon-default);
+    --icon-color-muted: var(--icon-muted);
+    --icon-color-subtle: var(--icon-subtle);
+    --icon-color-disabled: var(--icon-disabled);
+    --icon-color-interactive: var(--text-primary);
+    --icon-color-accent: var(--semantic-primary);
+
+    /* Semantic State Icon Tokens */
+    --icon-color-success: var(--state-success-fg);
+    --icon-color-warning: var(--state-warning-fg);
+    --icon-color-error: var(--state-error-fg);
+    --icon-color-info: var(--state-info-fg);
+  }
+}
