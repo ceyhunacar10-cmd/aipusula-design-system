@@ -1,0 +1,39 @@
+@layer theme {
+  :root {
+    /* =========================================
+       16. ELEVATION TOKENS
+       ========================================= */
+
+    /* Surface Elevation */
+    --elevation-surface-shadow: var(--shadow-none);
+    --elevation-surface-z: var(--z-base);
+
+    /* Card Elevation */
+    --elevation-card-shadow: var(--shadow-sm);
+    --elevation-card-z: var(--z-base);
+
+    /* Popover Elevation */
+    --elevation-popover-shadow: var(--shadow-lg);
+    --elevation-popover-z: var(--z-popover);
+
+    /* Dropdown Elevation */
+    --elevation-dropdown-shadow: var(--shadow-md);
+    --elevation-dropdown-z: var(--z-dropdown);
+
+    /* Tooltip Elevation */
+    --elevation-tooltip-shadow: var(--shadow-sm);
+    --elevation-tooltip-z: var(--z-tooltip);
+
+    /* Modal Elevation */
+    --elevation-modal-shadow: var(--shadow-xl);
+    --elevation-modal-z: var(--z-modal);
+
+    /* Toast Elevation */
+    --elevation-toast-shadow: var(--shadow-lg);
+    --elevation-toast-z: var(--z-toast);
+
+    /* Drawer Elevation */
+    --elevation-drawer-shadow: var(--shadow-2xl);
+    --elevation-drawer-z: var(--z-overlay);
+  }
+}
