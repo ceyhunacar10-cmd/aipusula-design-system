@@ -1,0 +1,56 @@
+@layer components {
+  .aip-select {
+    /* 1. Structural Layout (Foundation-based) */
+    display: block;
+    width: 100%;
+    appearance: none;
+    background-image: none;
+    padding: var(--spacing-2) var(--spacing-8) var(--spacing-2) var(--spacing-3);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-md);
+    cursor: pointer;
+    
+    /* 2. Semantic Colors & State Defaults */
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-primary);
+    
+    /* Performance: Specific transitions only */
+    transition: 
+      border-color var(--duration-fast) var(--easing-standard),
+      box-shadow var(--duration-fast) var(--easing-standard);
+
+    /* 3. Interaction States */
+    &:not(:disabled):hover {
+      border-color: var(--border-secondary);
+    }
+
+    /* Focus State (WCAG 2.2 Compliant) */
+    &:focus-visible {
+      outline: var(--focus-outline);
+      outline-offset: var(--focus-outline-offset);
+      box-shadow: var(--focus-shadow);
+      border-color: var(--border-brand);
+    }
+
+    /* 4. Disabled State */
+    &:disabled {
+      background-color: var(--disabled-background);
+      border-color: var(--disabled-border);
+      color: var(--disabled-text);
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+
+    /* 5. Invalid State */
+    &[aria-invalid="true"] {
+      border-color: var(--status-error-border);
+      
+      &:focus-visible {
+        border-color: var(--status-error-border);
+      }
+    }
+  }
+}
