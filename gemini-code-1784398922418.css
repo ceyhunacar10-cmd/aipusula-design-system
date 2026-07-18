@@ -1,0 +1,21 @@
+@layer theme {
+  :root {
+    /* =========================================
+       07-SEMANTIC-OVERLAY.CSS
+       
+       Theme-Agnostic: Overlay ve katmanlar;
+       Foundation Overlay Alias'ları üzerinden
+       yönetilir. Bileşenler (Modal, Popover vb.)
+       tema detaylarını değil, yalnızca bu 
+       semantik rolleri tüketir.
+       ========================================= */
+
+    /* Overlay Backgrounds & Dimming */
+    --overlay-backdrop: var(--color-overlay-backdrop);
+    --overlay-scrim:    var(--color-overlay-scrim);
+
+    /* Overlay Surfaces */
+    --overlay-surface:  var(--color-overlay-surface);
+    --overlay-elevated: var(--color-overlay-elevated);
+  }
+}
