@@ -1,0 +1,71 @@
+@layer base {
+  /* 
+   * 1. Box Sizing
+   * Modern standart: Padding ve border'ı kutu modeline dahil eder.
+   */
+  *, ::before, ::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: currentColor;
+  }
+
+  /* 
+   * 2. Global Resets
+   * Font render kalitesini artırır ve 100vh sorunlarını düzeltir.
+   */
+  html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -moz-tab-size: 4;
+    tab-size: 4;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    line-height: inherit;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 
+   * 3. Media & Forms
+   * Medya elemanlarının oranı korunur, form elemanları fontu miras alır.
+   */
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 100%;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+  }
+
+  button, [role="button"] {
+    cursor: pointer;
+  }
+
+  /* 
+   * 4. Accessibility & Utility Attributes
+   */
+  [hidden] {
+    display: none !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-selection);
+  }
+}
