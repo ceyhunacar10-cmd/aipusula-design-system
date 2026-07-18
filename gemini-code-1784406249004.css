@@ -1,0 +1,27 @@
+@layer components {
+  .aip-data-grid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-primary);
+    overflow: hidden;
+  }
+
+  .aip-data-grid__container {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .aip-data-grid__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  /* Yapısal hook'lar: Yerleşim sorumluluğu içermez, sadece konteyner rolü görür */
+  .aip-data-grid__header {}
+  .aip-data-grid__body {}
+  .aip-data-grid__footer {}
+}
