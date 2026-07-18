@@ -1,0 +1,37 @@
+@layer theme {
+  :root {
+    /* =========================================
+       05-SEMANTIC-STATUS.CSS
+       
+       Theme-Agnostic: Durum tabanlı (Status) 
+       görsel roller; Foundation Status Alias'ları 
+       üzerinden yönetilir. Bileşenler doğrudan 
+       renk değerini bilmez, sadece semantik rolü
+       tüketir.
+       ========================================= */
+
+    /* Success Status */
+    --status-success-bg:     var(--color-status-success-bg);
+    --status-success-border: var(--color-status-success-border);
+    --status-success-text:   var(--color-status-success-text);
+    --status-success-icon:   var(--color-status-success-icon);
+
+    /* Warning Status */
+    --status-warning-bg:     var(--color-status-warning-bg);
+    --status-warning-border: var(--color-status-warning-border);
+    --status-warning-text:   var(--color-status-warning-text);
+    --status-warning-icon:   var(--color-status-warning-icon);
+
+    /* Error Status */
+    --status-error-bg:       var(--color-status-error-bg);
+    --status-error-border:   var(--color-status-error-border);
+    --status-error-text:     var(--color-status-error-text);
+    --status-error-icon:     var(--color-status-error-icon);
+
+    /* Info Status */
+    --status-info-bg:        var(--color-status-info-bg);
+    --status-info-border:    var(--color-status-info-border);
+    --status-info-text:      var(--color-status-info-text);
+    --status-info-icon:      var(--color-status-info-icon);
+  }
+}
