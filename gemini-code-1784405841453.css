@@ -1,0 +1,46 @@
+@layer components {
+  .aip-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--font-size-sm);
+  }
+
+  .aip-table__head {
+    border-bottom: 1px solid var(--border-primary);
+  }
+
+  .aip-table__row {
+    transition: background-color var(--duration-fast) var(--easing-standard);
+
+    &[data-interactive="true"] {
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--surface-secondary);
+      }
+
+      &:focus-within {
+        outline: var(--focus-outline);
+        outline-offset: -1px;
+        background-color: var(--surface-secondary);
+      }
+    }
+  }
+
+  .aip-table__header {
+    padding: var(--spacing-3) var(--spacing-4);
+    text-align: left;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+  }
+
+  .aip-table__cell {
+    padding: var(--spacing-3) var(--spacing-4);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
