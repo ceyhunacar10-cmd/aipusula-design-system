@@ -1,0 +1,83 @@
+@layer utilities {
+  /* 
+   * 1. Accessibility Helpers
+   */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* 
+   * 2. Glassmorphism
+   * Geri dönüş (fallback) ile güvenli derinlik efekti.
+   */
+  .glass {
+    background-color: color-mix(in srgb, var(--color-bg-surface), transparent 20%);
+    border: 1px solid color-mix(in srgb, var(--color-border-default), transparent 50%);
+    
+    @supports (backdrop-filter: blur(12px)) {
+      backdrop-filter: blur(12px);
+    }
+  }
+
+  /* 
+   * 3. Text Gradient
+   * WebKit tutarlılığı için text-fill-color eklendi.
+   */
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    background-image: linear-gradient(to right, var(--color-interactive-primary), var(--color-interactive-accent));
+  }
+
+  /* 
+   * 4. Scrollbar Utilities
+   */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  /* 
+   * 5. Safe Area Utilities (iOS Support)
+   * Tailwind shorthands ile uyumlu isimlendirme.
+   */
+  .safe-pt { padding-top: env(safe-area-inset-top); }
+  .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-mt { margin-top: env(safe-area-inset-top); }
+  .safe-mb { margin-bottom: env(safe-area-inset-bottom); }
+
+  /* 
+   * 6. Focus Ring
+   */
+  .focus-ring {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* 
+   * 7. Smooth Antialiasing
+   */
+  .optimize-text {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
