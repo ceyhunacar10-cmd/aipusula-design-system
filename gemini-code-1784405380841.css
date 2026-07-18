@@ -1,0 +1,63 @@
+@layer components {
+  .aip-timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .aip-timeline__item {
+    position: relative;
+    display: flex;
+    gap: var(--spacing-4);
+    padding-bottom: var(--spacing-8);
+  }
+
+  .aip-timeline__marker {
+    position: relative;
+    width: var(--spacing-3);
+    height: var(--spacing-3);
+    border-radius: var(--radius-full);
+    background-color: var(--border-subtle);
+    z-index: 1;
+    transition: background-color var(--duration-fast) var(--easing-standard);
+
+    &[data-active="true"] {
+      background-color: var(--interactive-primary);
+    }
+  }
+
+  .aip-timeline__line {
+    position: absolute;
+    top: var(--spacing-4);
+    bottom: calc(var(--spacing-8) * -1);
+    left: calc(var(--spacing-3) / 2);
+    width: 1px;
+    background-color: var(--border-subtle);
+    z-index: 0;
+  }
+
+  .aip-timeline__item:last-child .aip-timeline__line {
+    display: none;
+  }
+
+  .aip-timeline__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    /* Düzeltme: Okunabilirlik ve maintainability için refactor */
+    margin-top: calc(-1 * var(--spacing-1));
+  }
+
+  .aip-timeline__title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+  }
+
+  .aip-timeline__meta {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+  }
+}
