@@ -1,0 +1,47 @@
+@layer components {
+  .aip-tooltip {
+    /* Layout */
+    display: block;
+    position: relative;
+    pointer-events: none;
+    
+    /* Animation */
+    opacity: 0;
+    transform: scale(0.95);
+    transition: 
+      opacity var(--duration-fast) var(--easing-standard),
+      transform var(--duration-fast) var(--easing-standard);
+
+    &[data-state="open"] {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .aip-tooltip__content {
+    background-color: var(--surface-inverse);
+    color: var(--text-inverse);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-sm);
+    box-shadow: var(--shadow-md);
+    max-width: var(--spacing-64);
+    word-wrap: break-word;
+  }
+
+  .aip-tooltip__arrow {
+    position: absolute;
+    width: var(--spacing-2);
+    height: var(--spacing-2);
+    background-color: var(--surface-inverse);
+    transform: rotate(45deg);
+    z-index: -1;
+  }
+
+  /* Arrow Positioning based on side */
+  [data-side="top"] .aip-tooltip__arrow { bottom: -4px; }
+  [data-side="bottom"] .aip-tooltip__arrow { top: -4px; }
+  [data-side="left"] .aip-tooltip__arrow { right: -4px; }
+  [data-side="right"] .aip-tooltip__arrow { left: -4px; }
+}
