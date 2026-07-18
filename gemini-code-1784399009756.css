@@ -1,0 +1,18 @@
+@layer theme {
+  :root {
+    /* =========================================
+       08-SEMANTIC-SELECTION.CSS
+       
+       Theme-Agnostic: Kalıcı seçim durumları (Selection);
+       Foundation Selection Alias'ları üzerinden
+       yönetilir. Bu katman, bileşenlerin (Table, 
+       Tabs, Chip vb.) seçili durumdaki görsel
+       temsilini soyutlar.
+       ========================================= */
+
+    /* Selection State Representation */
+    --selection-background: var(--color-selection-bg);
+    --selection-text:       var(--color-selection-text);
+    --selection-border:     var(--color-selection-border);
+  }
+}
