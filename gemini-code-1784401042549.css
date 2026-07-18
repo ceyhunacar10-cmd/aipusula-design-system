@@ -1,0 +1,86 @@
+@layer components {
+  .aip-switch {
+    /* 1. Structural Layout (Foundation-based) */
+    appearance: none;
+    display: inline-block;
+    position: relative;
+    width: var(--spacing-10);
+    height: var(--spacing-6);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    vertical-align: middle;
+    
+    /* 2. Semantic Colors & States (Track) */
+    background-color: var(--border-secondary);
+    border: 1px solid transparent;
+    
+    /* Performance: Specific transitions only */
+    transition: 
+      background-color var(--duration-fast) var(--easing-standard),
+      border-color var(--duration-fast) var(--easing-standard);
+
+    /* 3. Thumb (Using pseudo-element) */
+    &::before {
+      content: "";
+      position: absolute;
+      top: var(--spacing-1);
+      left: var(--spacing-1);
+      width: var(--spacing-4);
+      height: var(--spacing-4);
+      border-radius: var(--radius-full);
+      background-color: var(--surface-primary);
+      
+      /* Movement */
+      transition: transform var(--duration-fast) var(--easing-standard);
+    }
+
+    /* 4. Focus State (WCAG 2.2 Compliant) */
+    &:focus-visible {
+      outline: var(--focus-outline);
+      outline-offset: var(--focus-outline-offset);
+      box-shadow: var(--focus-shadow);
+    }
+
+    /* 5. Hover State */
+    &:not(:disabled):hover {
+      background-color: var(--border-primary);
+    }
+
+    /* 6. Checked State (ON) */
+    &:checked {
+      background-color: var(--interactive-primary);
+      border-color: var(--interactive-primary);
+
+      &::before {
+        transform: translateX(var(--spacing-4));
+      }
+    }
+
+    /* 7. Checked + Hover */
+    &:checked:not(:disabled):hover {
+      background-color: var(--interactive-primary-hover);
+      border-color: var(--interactive-primary-hover);
+    }
+
+    /* 8. Disabled State */
+    &:disabled {
+      background-color: var(--disabled-background);
+      border-color: var(--disabled-border);
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+      
+      &::before {
+        background-color: var(--disabled-text);
+      }
+    }
+
+    /* 9. Invalid State */
+    &[aria-invalid="true"] {
+      border-color: var(--status-error-border);
+      
+      &:focus-visible {
+        border-color: var(--status-error-border);
+      }
+    }
+  }
+}
