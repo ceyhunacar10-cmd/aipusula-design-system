@@ -1,0 +1,30 @@
+@layer theme {
+  :root {
+    /* =========================================
+       04-SEMANTIC-INTERACTIVE.CSS
+       
+       Theme-Agnostic: Etkileşim durumları (State)
+       sadece Foundation Interactive Alias'ları
+       üzerinden tüketilir.
+       ========================================= */
+
+    /* Primary Interaction */
+    --interactive-primary:        var(--color-interactive-primary);
+    --interactive-primary-hover:  var(--color-interactive-primary-hover);
+    --interactive-primary-active: var(--color-interactive-primary-active);
+
+    /* Secondary Interaction */
+    --interactive-secondary:        var(--color-interactive-secondary);
+    --interactive-secondary-hover:  var(--color-interactive-secondary-hover);
+    --interactive-secondary-active: var(--color-interactive-secondary-active);
+
+    /* Global Interaction States */
+    --interactive-selected: var(--color-interactive-selected);
+    --interactive-disabled: var(--color-interactive-disabled);
+
+    /* Link Interaction */
+    --interactive-link:         var(--color-interactive-link);
+    --interactive-link-hover:   var(--color-interactive-link-hover);
+    --interactive-link-visited: var(--color-interactive-link-visited);
+  }
+}
