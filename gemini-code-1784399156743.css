@@ -1,0 +1,19 @@
+@layer theme {
+  :root {
+    /* =========================================
+       09-SEMANTIC-DISABLED.CSS
+       
+       Theme-Agnostic: Devre dışı (Disabled) durumları;
+       Foundation Disabled Alias'ları üzerinden
+       yönetilir. Mimari tutarlılık için tüm
+       tokenlar Foundation katmanına map edilmiştir.
+       ========================================= */
+
+    /* Disabled State Representation */
+    --disabled-background: var(--color-disabled-bg);
+    --disabled-border:     var(--color-disabled-border);
+    --disabled-text:       var(--color-disabled-text);
+    --disabled-icon:       var(--color-disabled-icon);
+    --disabled-opacity:    var(--color-disabled-opacity);
+  }
+}
