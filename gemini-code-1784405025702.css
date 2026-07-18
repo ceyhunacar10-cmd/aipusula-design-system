@@ -1,0 +1,61 @@
+@layer components {
+  .aip-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+  }
+
+  .aip-list__item {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-3) var(--spacing-4);
+    gap: var(--spacing-3);
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color var(--duration-fast) var(--easing-standard);
+
+    /* Separator removal for last item */
+    &:last-child {
+      border-bottom: none;
+    }
+
+    /* Interactive States */
+    &[data-interactive="true"] {
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--surface-secondary);
+      }
+
+      &:focus-visible {
+        outline: var(--focus-outline);
+        outline-offset: var(--focus-outline-offset);
+        background-color: var(--surface-secondary);
+      }
+    }
+  }
+
+  .aip-list__leading {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+  }
+
+  .aip-list__content {
+    flex: 1 1 0%;
+    min-width: 0;
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+    color: var(--text-primary);
+  }
+
+  .aip-list__trailing {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+}
