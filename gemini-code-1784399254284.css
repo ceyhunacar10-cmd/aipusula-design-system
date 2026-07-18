@@ -1,0 +1,18 @@
+@layer theme {
+  :root {
+    /* =========================================
+       10-SEMANTIC-INVERSE.CSS
+       
+       Theme-Agnostic: "Inverse" (Ters) renk rollerini
+       temsil eder. Bileşenler (Header, Hero, Dark Card vb.)
+       renk değerlerini değil, yalnızca bu semantik
+       kontratları (roles) tüketir.
+       ========================================= */
+
+    /* Inverse Surface & Interaction */
+    --inverse-background: var(--color-inverse-bg);
+    --inverse-text:       var(--color-inverse-text);
+    --inverse-border:     var(--color-inverse-border);
+    --inverse-icon:       var(--color-inverse-icon);
+  }
+}
