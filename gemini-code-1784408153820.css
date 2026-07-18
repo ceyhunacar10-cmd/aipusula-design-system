@@ -1,0 +1,116 @@
+@layer components {
+  /* Ana Kapsayıcı */
+  .aip-notification-center {
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--size-notification-max);
+    height: 100%;
+    max-height: var(--size-notification-max-height);
+    background-color: var(--surface-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  /* Shadow Strategy: Elevation Variant */
+  .aip-notification-center[data-elevated="true"] {
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Accessibility: Scoped Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .aip-notification-center,
+    .aip-notification-center * {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+
+  /* State Management: Separated */
+  .aip-notification-center[data-loading="true"] {
+    cursor: wait;
+  }
+
+  .aip-notification-center[data-disabled="true"] {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* Header Group */
+  .aip-notification-center__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-4);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+
+  .aip-notification-center__title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .aip-notification-center__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  /* Body & Scroll Area */
+  .aip-notification-center__body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--spacing-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+  }
+
+  /* Compact Mode */
+  .aip-notification-center[data-compact="true"] .aip-notification-center__body {
+    gap: var(--spacing-0-5);
+  }
+
+  /* Grouping */
+  .aip-notification-center__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .aip-notification-center__group-title {
+    padding: var(--spacing-2) var(--spacing-3);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+  }
+
+  /* Content Placeholders */
+  .aip-notification-center__empty,
+  .aip-notification-center__loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: var(--spacing-8);
+  }
+
+  /* Footer */
+  .aip-notification-center__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-3);
+    border-top: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+}
