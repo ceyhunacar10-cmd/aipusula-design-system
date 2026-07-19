@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIPUSULA | Ultimate Enterprise Data Table v1.2</title>
+</head>
+<body>
+
+<section class="c-data-table" aria-label="Enterprise Data Table">
+
+    <header class="c-data-table__toolbar">
+        <div class="c-data-table__toolbar-left">
+            <div class="c-data-table__search">
+                <input type="search" placeholder="Search... (Ctrl+K)" aria-label="Search data">
+            </div>
+            <button class="c-data-table__toolbar-btn">Saved Views</button>
+            <button class="c-data-table__toolbar-btn">Filters</button>
+            <button class="c-data-table__toolbar-btn">Advanced Search</button>
+            <button class="c-data-table__toolbar-btn">View Mode</button>
+        </div>
+        <div class="c-data-table__toolbar-right">
+            <button class="c-data-table__toolbar-btn">Import</button>
+            <button class="c-data-table__toolbar-btn">Export</button>
+            <button class="c-data-table__create-btn">Create New</button>
+        </div>
+    </header>
+
+    <div class="c-data-table__live-region" aria-live="polite" aria-atomic="true">
+        Showing 1 to 10 of 1,240 assets
+    </div>
+
+    <div class="c-data-table__bulk-actions" role="toolbar" aria-label="Bulk actions">
+        <span class="c-data-table__selection-count">14 selected</span>
+        <div class="c-data-table__bulk-actions-group">
+            <button class="c-data-table__btn">Archive</button>
+            <button class="c-data-table__btn">Delete</button>
+            <button class="c-data-table__btn">Export</button>
+            <button class="c-data-table__btn">Assign</button>
+            <button class="c-data-table__btn">Change Status</button>
+        </div>
+    </div>
+
+    <div class="c-data-table__container" tabindex="0" role="region" aria-label="Data Grid">
+        
+        <div class="c-data-table__sentinel c-data-table__sentinel--top" aria-hidden="true"></div>
+
+        <table class="c-data-table__table" role="grid">
+            <caption class="c-data-table__caption">Enterprise Assets Overview</caption>
+
+            <colgroup>
+                <col class="c-data-table__col--checkbox">
+                <col class="c-data-table__col--name">
+                <col class="c-data-table__col--status">
+                <col class="c-data-table__col--role">
+            </colgroup>
+
+            <thead class="c-data-table__header">
+                <tr class="c-data-table__header-row">
+                    <th class="c-data-table__header-cell c-data-table__header-cell--sticky c-data-table__header-cell--checkbox" scope="col">
+                        <input type="checkbox" aria-label="Select all">
+                    </th>
+                    <th class="c-data-table__header-cell" scope="col" aria-sort="none">
+                        <div class="c-data-table__drag-handle" aria-label="Drag to reorder column"></div>
+                        Name 
+                        <span class="c-data-table__sort-indicator">⇅</span>
+                        <div class="c-data-table__resize-handle"></div>
+                    </th>
+                    <th class="c-data-table__header-cell" scope="col">
+                        <div class="c-data-table__drag-handle" aria-label="Drag to reorder column"></div>
+                        Status 
+                        <span class="c-data-table__sort-indicator">▲</span>
+                        <div class="c-data-table__resize-handle"></div>
+                    </th>
+                    <th class="c-data-table__header-cell" scope="col">
+                        <div class="c-data-table__drag-handle" aria-label="Drag to reorder column"></div>
+                        Role
+                        <div class="c-data-table__resize-handle"></div>
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody class="c-data-table__body">
+                <tr class="c-data-table__group-header">
+                    <td colspan="4">Servers (24)</td>
+                </tr>
+                
+                <tr class="c-data-table__row">
+                    <td class="c-data-table__cell c-data-table__cell--sticky"><input type="checkbox"></td>
+                    <td class="c-data-table__cell">Production_01</td>
+                    <td class="c-data-table__cell">Active</td>
+                    <td class="c-data-table__cell">Admin</td>
+                </tr>
+
+                <tr class="c-data-table__row c-data-table__row--skeleton">
+                    <td class="c-data-table__cell"><div class="c-data-table__skeleton"></div></td>
+                    <td class="c-data-table__cell"><div class="c-data-table__skeleton"></div></td>
+                    <td class="c-data-table__cell"><div class="c-data-table__skeleton"></div></td>
+                    <td class="c-data-table__cell"><div class="c-data-table__skeleton"></div></td>
+                </tr>
+                <tr class="c-data-table__row c-data-table__row--skeleton">
+                    <td class="c-data-table__cell"><div class="c-data-table__skeleton"></div></td>
+                    <td class="c-data-table__cell"><div class="c-data-table__skeleton"></div></td>
+                    <td class="c-data-table__cell"><div class="c-data-table__skeleton"></div></td>
+                    <td class="c-data-table__cell"><div class="c-data-table__skeleton"></div></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="c-data-table__cards">
+            <article class="c-data-table__card">
+                <div class="c-data-table__card-header">
+                    <input type="checkbox">
+                    <h3>Production_01</h3>
+                </div>
+                <div class="c-data-table__card-body">
+                    <p>Status: Active</p>
+                    <p>Role: Admin</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="c-data-table__sentinel c-data-table__sentinel--bottom" aria-hidden="true"></div>
+    </div>
+
+    <div class="c-data-table__empty" hidden>
+        <div class="c-data-table__illustration">[Illustration Placeholder]</div>
+        <h3>No results found</h3>
+        <p>Try adjusting your search or filters.</p>
+        <button class="c-data-table__btn">Clear All Filters</button>
+    </div>
+
+    <div class="c-data-table__error" hidden>
+        <h3>Connection Error</h3>
+        <p>Unable to fetch data from the server.</p>
+        <div class="c-data-table__error-actions">
+            <button class="c-data-table__btn">Retry</button>
+            <button class="c-data-table__btn">View Details</button>
+            <a href="#">Contact Support</a>
+        </div>
+    </div>
+
+    <footer class="c-data-table__footer">
+        <div class="c-data-table__footer-metrics">
+            <span>Rows: 1,240</span>
+            <span>Columns: 12</span>
+            <span>Latency: 24ms</span>
+            <span>Updated: Just now</span>
+            <span>Source: AWS-US-EAST</span>
+        </div>
+        <div class="c-data-table__pagination">
+            <button>Prev</button>
+            <span>Page 1 of 124</span>
+            <button>Next</button>
+        </div>
+    </footer>
+
+    <div class="c-data-table__context-menu" hidden role="menu">
+        <button role="menuitem">View Details</button>
+        <button role="menuitem">Edit</button>
+        <button role="menuitem">Duplicate</button>
+        <button role="menuitem">Move to Group</button>
+        <button role="menuitem">Assign Tag</button>
+        <button role="menuitem">Set Permissions</button>
+        <button role="menuitem">Create Snapshot</button>
+        <button role="menuitem">Analyze Vulnerabilities</button>
+        
+        <div class="c-data-table__menu-divider" role="separator"></div>
+        
+        <button role="menuitem">Export Logs</button>
+        <button role="menuitem" class="c-data-table__action--danger">Archive</button>
+        <button role="menuitem" class="c-data-table__action--danger">Delete</button>
+    </div>
+
+    <footer class="c-data-table__shortcuts" aria-label="Keyboard shortcuts" hidden>
+        <kbd>↑↓</kbd> Navigate | <kbd>Ctrl+A</kbd> Select All | <kbd>Space</kbd> Select | <kbd>Enter</kbd> Open | <kbd>Esc</kbd> Close
+    </footer>
+
+</section>
+
+</body>
+</html>
