@@ -1,0 +1,230 @@
+<!-- AIPUSULA Notification Center - Enterprise Level DOM Structure -->
+<div class="c-notification-center" role="region" aria-label="AIPUSULA Notifications" aria-live="polite">
+
+  <!-- ==========================================
+       1. CONTEXT & HEADER LAYER (Notion & Slack)
+       ========================================== -->
+  <header class="c-notification-center__header">
+    
+    <!-- Workspace / Organization Switcher -->
+    <div class="c-notification-center__context-switcher" role="button" tabindex="0" aria-haspopup="listbox">
+      <div class="c-notification-center__context-avatar">A</div>
+      <div class="c-notification-center__context-info">
+        <span class="c-notification-center__context-name">AIPUSULA Workspace</span>
+        <span class="c-notification-center__context-role">Admin</span>
+      </div>
+      <svg class="c-icon c-icon--chevron-down" aria-hidden="true"><!-- Icon --></svg>
+    </div>
+
+    <!-- Main Title & Global Badge -->
+    <div class="c-notification-center__title-group">
+      <h2 class="c-notification-center__title">Inbox</h2>
+      <span class="c-notification-center__badge c-notification-center__badge--pulsing" aria-label="99+ unread notifications">99+</span>
+    </div>
+
+    <!-- Controls (Search, Filter, Settings) -->
+    <div class="c-notification-center__controls">
+      <div class="c-notification-center__search-wrapper">
+        <svg class="c-icon c-icon--search" aria-hidden="true"><!-- Icon --></svg>
+        <input type="search" class="c-notification-center__search-input" placeholder="Search across inbox..." aria-label="Search notifications">
+        <kbd class="c-notification-center__search-shortcut">⌘K</kbd>
+      </div>
+      
+      <div class="c-notification-center__dropdown" aria-haspopup="menu" aria-expanded="false">
+        <button class="c-btn-icon c-btn-icon--filter" aria-label="Filter notifications">
+          <span class="c-notification-center__filter-indicator"></span>
+        </button>
+      </div>
+
+      <button class="c-btn-icon c-btn-icon--settings" aria-label="Notification settings"></button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. NAVIGATION & BULK ACTIONS (Linear)
+       ========================================== -->
+  <div class="c-notification-center__toolbar">
+    <!-- Tabs -->
+    <nav class="c-notification-center__tabs" role="tablist" aria-label="Notification views">
+      <button class="c-tab c-tab--active" role="tab" aria-selected="true" aria-controls="panel-inbox">
+        Inbox <span class="c-tab__count">12</span>
+      </button>
+      <button class="c-tab" role="tab" aria-selected="false" aria-controls="panel-mentions">
+        Mentions <span class="c-tab__count c-tab__count--critical">3</span>
+      </button>
+      <button class="c-tab" role="tab" aria-selected="false" aria-controls="panel-saved">Saved</button>
+    </nav>
+
+    <!-- Bulk Actions -->
+    <div class="c-notification-center__bulk-actions">
+      <button class="c-action-text c-action-text--subtle">Mark view as read</button>
+      <div class="c-divider-vertical" role="separator"></div>
+      <button class="c-action-text c-action-text--subtle">Clear inbox</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       3. LIST & GROUPING LAYER (GitHub)
+       ========================================== -->
+  <div class="c-notification-center__body">
+    <ul class="c-notification-center__list" id="panel-inbox" role="tabpanel">
+      
+      <!-- Group Header (e.g., By Repository, Project, or Date) -->
+      <li class="c-notification-group" role="presentation">
+        <div class="c-notification-group__header">
+          <div class="c-notification-group__title-wrapper">
+            <svg class="c-icon c-icon--project" aria-hidden="true"><!-- Icon --></svg>
+            <h3 class="c-notification-group__title">AIPUSULA / Design System</h3>
+          </div>
+          <button class="c-btn-icon c-btn-icon--small" aria-label="Mark group as read" title="Mark group as read">
+            <svg class="c-icon c-icon--check-all" aria-hidden="true"><!-- Icon --></svg>
+          </button>
+        </div>
+
+        <!-- ==========================================
+             4. NOTIFICATION ITEM (Ultimate Hybrid)
+             ========================================== -->
+        <!-- Modifiers: Unread, Pinned, Type (Mention), Priority (Critical) -->
+        <ul class="c-notification-group__items" role="group" aria-label="Notifications for AIPUSULA Design System">
+          
+          <li class="c-notification-item c-notification-item--unread c-notification-item--mention c-notification-item--critical c-notification-item--pinned" tabindex="0">
+            
+            <!-- Structural Elements -->
+            <div class="c-notification-item__indicator"></div> <!-- For unread/priority color bar -->
+            
+            <!-- Media / Avatar Area -->
+            <div class="c-notification-item__media">
+              <div class="c-avatar c-avatar--interactive">
+                <img src="/avatars/user.jpg" alt="User Avatar" class="c-avatar__image">
+                <span class="c-avatar__status-badge c-avatar__status-badge--online"></span>
+              </div>
+              <!-- System Icon Overlap (GitHub style) -->
+              <div class="c-notification-item__type-icon c-notification-item__type-icon--pr-merged"></div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="c-notification-item__content">
+              
+              <!-- Meta Data (Context & Time) -->
+              <div class="c-notification-item__meta">
+                <span class="c-notification-item__context">
+                  <span class="c-badge c-badge--critical">Critical</span>
+                  <span class="c-notification-item__reason">Mentioned you in</span>
+                  <span class="c-notification-item__reference">#PR-402</span>
+                </span>
+                <time class="c-notification-item__time" datetime="2026-07-19T14:58:00Z">2m ago</time>
+              </div>
+
+              <!-- Main Title -->
+              <div class="c-notification-item__title">
+                Update CSS Modules to World-Class Standards
+              </div>
+
+              <!-- Snippet / Body Preview -->
+              <div class="c-notification-item__body c-notification-item__body--clamped">
+                <strong>@aipusula-admin</strong> I've updated the DOM structure as requested. Please review the accessibility tags and BEM methodology before we freeze this.
+              </div>
+
+              <!-- Rich Attachments (Slack/Discord style) -->
+              <div class="c-notification-item__attachments">
+                <div class="c-attachment-file">
+                  <svg class="c-icon c-icon--file-code" aria-hidden="true"><!-- Icon --></svg>
+                  <span class="c-attachment-file__name">notification-dom.html</span>
+                  <span class="c-attachment-file__size">4.2 KB</span>
+                </div>
+              </div>
+
+              <!-- Interactive Controls (Slack/Notion Quick Reply) -->
+              <div class="c-notification-item__interactive">
+                <div class="c-quick-reply">
+                  <img src="/avatars/me.jpg" alt="Your Avatar" class="c-quick-reply__avatar">
+                  <input type="text" class="c-quick-reply__input" placeholder="Reply directly..." aria-label="Quick reply">
+                  <button class="c-btn-icon c-btn-icon--send c-quick-reply__submit" aria-label="Send reply"></button>
+                </div>
+                
+                <div class="c-reactions">
+                  <button class="c-reaction-pill c-reaction-pill--active" aria-label="Reacted with thumbs up">👍 2</button>
+                  <button class="c-reaction-pill c-reaction-pill--add" aria-label="Add reaction">
+                    <svg class="c-icon c-icon--smile" aria-hidden="true"><!-- Icon --></svg>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Hover Actions (Linear/GitHub style) -->
+            <div class="c-notification-item__actions-overlay">
+              <button class="c-btn-action" aria-label="Mark as done" title="Mark as done">
+                <svg class="c-icon c-icon--check" aria-hidden="true"><!-- Icon --></svg>
+              </button>
+              <button class="c-btn-action" aria-label="Snooze" title="Snooze">
+                <svg class="c-icon c-icon--clock" aria-hidden="true"><!-- Icon --></svg>
+              </button>
+              <button class="c-btn-action" aria-label="Save for later" title="Save">
+                <svg class="c-icon c-icon--bookmark" aria-hidden="true"><!-- Icon --></svg>
+              </button>
+              <div class="c-divider-vertical" role="separator"></div>
+              <button class="c-btn-action" aria-label="More options" aria-haspopup="menu">
+                <svg class="c-icon c-icon--dots" aria-hidden="true"><!-- Icon --></svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </li>
+
+      <!-- ==========================================
+           5. LOADING & EMPTY STATES
+           ========================================== -->
+      
+      <!-- Skeleton Loading State -->
+      <li class="c-notification-item c-notification-item--skeleton" aria-hidden="true">
+        <div class="c-notification-item__media">
+          <div class="c-skeleton-avatar"></div>
+        </div>
+        <div class="c-notification-item__content">
+          <div class="c-skeleton-text c-skeleton-text--short"></div>
+          <div class="c-skeleton-text c-skeleton-text--long"></div>
+          <div class="c-skeleton-text c-skeleton-text--medium"></div>
+        </div>
+      </li>
+
+      <!-- Infinite Scroll Sentinel -->
+      <div class="c-notification-center__sentinel" id="js-infinite-scroll-trigger">
+        <div class="c-spinner" role="status" aria-label="Loading more notifications"></div>
+      </div>
+      
+    </ul>
+
+    <!-- Global Empty State (Hidden by default) -->
+    <div class="c-notification-center__empty-state" aria-hidden="true" style="display: none;">
+      <div class="c-notification-center__empty-illustration">
+        <!-- SVG Illustration -->
+      </div>
+      <h3 class="c-notification-center__empty-title">You're all caught up!</h3>
+      <p class="c-notification-center__empty-desc">No new notifications in this workspace.</p>
+      <button class="c-btn c-btn--secondary">View archived</button>
+    </div>
+
+    <!-- Error State (Hidden by default) -->
+    <div class="c-notification-center__error-state" aria-hidden="true" style="display: none;">
+      <svg class="c-icon c-icon--alert-circle" aria-hidden="true"><!-- Icon --></svg>
+      <p>Failed to load notifications. <button class="c-action-text">Try again</button></p>
+    </div>
+
+  </div>
+
+  <!-- ==========================================
+       6. FOOTER
+       ========================================== -->
+  <footer class="c-notification-center__footer">
+    <div class="c-notification-center__keyboard-hints">
+      <span class="c-kbd-hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span class="c-kbd-hint"><kbd>E</kbd> Archive</span>
+    </div>
+    <button class="c-notification-center__view-all">
+      Open full inbox
+      <svg class="c-icon c-icon--arrow-right" aria-hidden="true"><!-- Icon --></svg>
+    </button>
+  </footer>
+
+</div>
