@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIPUSULA | Ultimate Enterprise Dashboard System v1.6</title>
+</head>
+<body>
+
+<section class="c-dashboard" aria-label="Enterprise Dashboard">
+    
+    <header class="c-dashboard__header">
+        <div class="c-dashboard__header-left">
+            <h1 class="c-dashboard__title">Enterprise Security Operations</h1>
+            <div class="c-dashboard__presence" aria-label="Collaborators">
+                <div class="c-dashboard__avatar" title="Editing: Ahmet">A</div>
+                <div class="c-dashboard__avatar" title="Editing: Zeynep">Z</div>
+            </div>
+        </div>
+        <div class="c-dashboard__header-center">
+            <div class="c-dashboard__actions-global" role="toolbar" aria-label="Global dashboard actions">
+                <button class="c-dashboard__btn--undo" aria-label="Undo">⟲</button>
+                <button class="c-dashboard__btn--redo" aria-label="Redo">⟳</button>
+                <button class="c-dashboard__btn--save" aria-pressed="false">Save</button>
+            </div>
+        </div>
+        <div class="c-dashboard__header-right">
+            <div class="c-dashboard__status-indicator" aria-live="polite">● WebSocket: Connected</div>
+            <button class="c-dashboard__btn--share">Share</button>
+            <button class="c-dashboard__btn--fullscreen">Full Screen</button>
+        </div>
+    </header>
+
+    <div class="c-dashboard__command-palette" hidden role="dialog" aria-modal="true" aria-label="Command Palette">
+        <div class="c-dashboard__command-inner">
+            <input type="text" class="c-dashboard__command-search" placeholder="Type a command or search..." aria-label="Command search" aria-keyshortcuts="Control+K">
+            <div class="c-dashboard__command-list" role="listbox">
+                <div class="c-dashboard__command-group" role="presentation">
+                    <h3 class="c-dashboard__command-group-title">Navigation</h3>
+                    <div class="c-dashboard__command-item" role="option">Open Dashboard</div>
+                    <div class="c-dashboard__command-item" role="option">Go to Alerts</div>
+                    <div class="c-dashboard__command-item" role="option">Go to Assets</div>
+                </div>
+                <div class="c-dashboard__command-group" role="presentation">
+                    <h3 class="c-dashboard__command-group-title">Widgets & Actions</h3>
+                    <div class="c-dashboard__command-item" role="option">Search Widgets</div>
+                    <div class="c-dashboard__command-item" role="option">Import Layout</div>
+                    <div class="c-dashboard__command-item" role="option">Export Layout</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="c-dashboard__toolbar" aria-label="Dashboard controls">
+        <div class="c-dashboard__toolbar-left">
+            <button class="c-dashboard__toolbar-btn">Templates</button>
+            <button class="c-dashboard__toolbar-btn">Marketplace</button>
+            <button class="c-dashboard__toolbar-btn">Compare</button>
+        </div>
+        <div class="c-dashboard__toolbar-right">
+            <button class="c-dashboard__toolbar-btn">History/Audit</button>
+            <button class="c-dashboard__toolbar-btn">Snapshot</button>
+            <button class="c-dashboard__toolbar-btn">Lock Dashboard</button>
+        </div>
+    </nav>
+
+    <main class="c-dashboard__grid" role="grid" aria-label="Dashboard Layout">
+        
+        <article class="c-dashboard__widget c-dashboard__widget--locked" 
+                 data-widget-id="w-001" 
+                 role="row">
+            
+            <header class="c-dashboard__widget-header" role="gridcell">
+                <div class="c-dashboard__widget-drag" aria-label="Drag to reorder" tabindex="0">⋮⋮</div>
+                <div class="c-dashboard__widget-heading">
+                    <h2 class="c-dashboard__widget-title">Security Score</h2>
+                    <span class="c-dashboard__widget-comment-count" aria-label="2 comments">💬 2</span>
+                </div>
+                <div class="c-dashboard__widget-actions" role="toolbar">
+                    <button class="c-dashboard__widget-action--download" aria-label="Download">↓</button>
+                    <button class="c-dashboard__widget-action--history" aria-label="Widget History">◴</button>
+                </div>
+            </header>
+
+            <div class="c-dashboard__widget-body" role="gridcell">
+                <div class="c-dashboard__widget-gauge-placeholder">[Gauge: 85/100]</div>
+            </div>
+            
+            <div class="c-dashboard__widget-resizer" aria-label="Resize widget"></div>
+        </article>
+    </main>
+
+    <footer class="c-dashboard__footer" aria-live="polite">
+        <div class="c-dashboard__footer-left">
+            <span>Last Save: 2m ago</span>
+            <span>Auto-save: Enabled</span>
+        </div>
+        <div class="c-dashboard__footer-right">
+            <span>CPU: 14%</span>
+            <span>Memory: 4.2GB</span>
+            <span>Workers: 8</span>
+        </div>
+    </footer>
+
+</section>
+
+</body>
+</html>
