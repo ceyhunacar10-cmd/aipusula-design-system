@@ -1,0 +1,312 @@
+<button class="download-btn" aria-label="JSON dosyasını indir" title="İndir">
+  <span class="btn-icon-wrapper">
+    <svg class="download-icon default-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    <svg class="download-icon spinner-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+    </svg>
+    <svg class="download-icon check-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+  </span>
+  <span class="btn-text">İndir</span>
+</button>
+
+<div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<style>
+  :root {
+    --btn-bg: #0f172a;
+    --btn-hover: #1e293b;
+    --btn-border: #334155;
+    --btn-border-hover: #475569;
+    --btn-focus: #38bdf8;
+    --btn-text: #f8fafc;
+    --toast-success: #16a34a;
+    --toast-error: #dc2626;
+    --toast-text: #ffffff;
+    --icon-success: #4ade80;
+    --toast-duration: 3s;
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: 1px solid var(--btn-border);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    min-height: 44px;
+    touch-action: manipulation;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+  }
+
+  .download-btn:hover:not(:disabled) {
+    background: var(--btn-hover);
+    border-color: var(--btn-border-hover);
+  }
+
+  .download-btn:hover:not(:disabled) .default-icon {
+    transform: translateY(2px);
+  }
+
+  .download-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .download-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .download-btn:focus-visible {
+    outline: 2px solid var(--btn-focus);
+    outline-offset: 2px;
+  }
+
+  .btn-icon-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .download-icon {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .default-icon {
+    opacity: 1;
+  }
+
+  .spinner-icon {
+    animation: spin 1s linear infinite;
+  }
+
+  .download-btn.is-loading .default-icon {
+    opacity: 0;
+  }
+
+  .download-btn.is-loading .spinner-icon {
+    opacity: 1;
+  }
+
+  .download-btn.is-success .default-icon {
+    opacity: 0;
+  }
+
+  .download-btn.is-success .check-icon {
+    opacity: 1;
+    color: var(--icon-success);
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 320px;
+  }
+
+  .toast {
+    color: var(--toast-text);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    animation: fadeInOut var(--toast-duration) forwards;
+  }
+
+  .toast.error {
+    background: var(--toast-error);
+  }
+
+  .toast.success {
+    background: var(--toast-success);
+  }
+
+  @keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(10px); }
+    15% { opacity: 1; transform: translateY(0); }
+    85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .download-btn,
+    .download-icon,
+    .spinner-icon,
+    .toast {
+      transition: none;
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  class ToastManager {
+    constructor(containerId = 'toastContainer', maxToasts = 3, durationMs = 3000) {
+      this.container = document.getElementById(containerId);
+      this.maxToasts = maxToasts;
+      this.durationMs = durationMs;
+    }
+
+    show(message, type = 'error') {
+      if (!this.container) return;
+
+      while (this.container.children.length >= this.maxToasts) {
+        this.container.firstElementChild.remove();
+      }
+
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+
+      toast.addEventListener('animationend', () => {
+        toast.remove();
+      });
+
+      this.container.appendChild(toast);
+    }
+  }
+
+  class DownloadButton {
+    constructor(element, options = {}) {
+      this.btn = element;
+      this.options = Object.assign({
+        fileName: () => `aipusula-${new Date().toISOString().slice(0, 10)}.json`,
+        getData: () => ({
+          platform: "AIPUSULA",
+          version: "1.0.0",
+          exportedAt: new Date().toISOString()
+        }),
+        successDuration: 1500,
+        texts: {
+          idle: "İndir",
+          loading: "İndiriliyor...",
+          success: "Tamamlandı",
+          errorToast: "Dosya indirilirken bir hata oluştu.",
+          successToast: "✓ JSON başarıyla indirildi"
+        },
+        isDev: false
+      }, options);
+
+      this.btnText = this.btn.querySelector('.btn-text');
+      this.toastManager = options.toastManager || new ToastManager();
+      this.isDownloading = false;
+
+      this.init();
+    }
+
+    init() {
+      this.btn.addEventListener('click', () => this.downloadFile());
+    }
+
+    setState(state, options = {}) {
+      this.btn.classList.remove('is-loading', 'is-success');
+
+      switch (state) {
+        case 'loading':
+          this.btn.disabled = true;
+          this.btn.classList.add('is-loading');
+          if (this.btnText) this.btnText.textContent = this.options.texts.loading;
+          break;
+        case 'success':
+          this.btn.disabled = true;
+          this.btn.classList.add('is-success');
+          if (this.btnText) this.btnText.textContent = this.options.texts.success;
+          break;
+        case 'idle':
+        default:
+          this.btn.disabled = false;
+          if (this.btnText) this.btnText.textContent = this.options.texts.idle;
+          if (options.focus) {
+            this.btn.focus();
+          }
+          break;
+      }
+    }
+
+    downloadFile() {
+      if (this.isDownloading) return;
+      this.isDownloading = true;
+
+      this.setState('loading');
+
+      requestAnimationFrame(() => {
+        try {
+          const rawData = this.options.getData();
+          const blob = new Blob(
+            [JSON.stringify(rawData, null, 2)],
+            { type: "application/json;charset=utf-8" }
+          );
+
+          const url = URL.createObjectURL(blob);
+          const fileName = typeof this.options.fileName === 'function' 
+            ? this.options.fileName() 
+            : this.options.fileName;
+
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = fileName;
+          
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          setTimeout(() => {
+            URL.revokeObjectURL(url);
+          }, 100);
+
+          this.setState('success');
+          this.toastManager.show(this.options.texts.successToast, "success");
+
+          setTimeout(() => {
+            this.setState('idle', { focus: true });
+            this.isDownloading = false;
+          }, this.options.successDuration);
+
+        } catch (error) {
+          if (this.options.isDev) {
+            console.error("İndirme hatası:", error);
+          }
+          this.toastManager.show(this.options.texts.errorToast, "error");
+          this.setState('idle', { focus: true });
+          this.isDownloading = false;
+        }
+      });
+    }
+  }
+
+  const globalToastManager = new ToastManager('toastContainer', 3, 3000);
+  
+  document.querySelectorAll('.download-btn').forEach(btn => {
+    new DownloadButton(btn, { toastManager: globalToastManager });
+  });
+</script>
