@@ -1,0 +1,183 @@
+/* ==========================================================================
+ * Enterprise Security Dashboard - v1.6.1 Fine-Tuning & Enhancements Patch
+ * (Container Queries, :has() Selectors, RGBA Variables, Z-Index Centralization, Transforms)
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 1. ENHANCED VARIABLES (:root additions & updates)
+ * -------------------------------------------------------------------------- */
+:root {
+  /* Z-Index Hierarchy (Centralized) */
+  --z-base: 1;
+  --z-sticky: 999;
+  --z-header: 1000;
+  --z-overlay: 1999;
+  --z-modal: 2000;
+
+  /* Semantic RGBA Variables (Replaces raw rgba() values) */
+  --color-primary-alpha-10: rgba(0, 212, 255, 0.1);
+  --color-primary-alpha-20: rgba(0, 212, 255, 0.2);
+  --color-success-alpha-10: rgba(34, 197, 94, 0.1);
+  --color-success-alpha-20: rgba(34, 197, 94, 0.2);
+  --color-warning-alpha-05: rgba(245, 158, 11, 0.05);
+  --color-warning-alpha-10: rgba(245, 158, 11, 0.1);
+  --color-warning-alpha-20: rgba(245, 158, 11, 0.2);
+  --color-danger-alpha-05: rgba(239, 68, 68, 0.05);
+  --color-danger-alpha-10: rgba(239, 68, 68, 0.1);
+  --color-danger-alpha-30: rgba(239, 68, 68, 0.3);
+  --bg-main-alpha-80: rgba(7, 11, 20, 0.8);
+  --bg-card-alpha-01: rgba(255, 255, 255, 0.01);
+  --bg-card-alpha-05: rgba(255, 255, 255, 0.05);
+  --bg-card-alpha-08: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Z-INDEX & LAYOUT REFINEMENTS
+ * -------------------------------------------------------------------------- */
+.c-dashboard__header {
+  z-index: var(--z-header);
+}
+
+.c-dashboard__footer {
+  z-index: var(--z-sticky);
+}
+
+/* Container Query Context */
+.c-dashboard__grid {
+  container-type: inline-size;
+  container-name: dashboard-grid;
+}
+
+.c-dashboard__widget {
+  container-type: inline-size;
+  container-name: dashboard-widget;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. COMMAND PALETTE WITH SMOOTH TRANSFORM ANIMATION
+ * -------------------------------------------------------------------------- */
+.c-dashboard__command-palette {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-main-alpha-80);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 15vh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-normal);
+}
+
+.c-dashboard__command-palette.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.c-dashboard__command-inner {
+  width: 100%;
+  max-width: 640px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color-hover);
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-20px) scale(0.98);
+  transition: transform var(--transition-normal);
+}
+
+.c-dashboard__command-palette.is-open .c-dashboard__command-inner {
+  transform: translateY(0) scale(1);
+}
+
+/* --------------------------------------------------------------------------
+ * 4. REFACTORED BADGES & ALERTS (Using RGBA Variables)
+ * -------------------------------------------------------------------------- */
+.c-dashboard__badge--primary {
+  background: var(--color-primary-alpha-10);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary-alpha-20);
+}
+
+.c-dashboard__badge--success {
+  background: var(--color-success-alpha-10);
+  color: var(--color-success);
+  border: 1px solid var(--color-success-alpha-20);
+}
+
+.c-dashboard__badge--warning {
+  background: var(--color-warning-alpha-10);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-alpha-20);
+}
+
+.c-dashboard__badge--danger {
+  background: var(--color-danger-alpha-10);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-alpha-30);
+}
+
+.c-dashboard__alert--danger {
+  border-color: var(--color-danger-alpha-30);
+  background: var(--color-danger-alpha-05);
+}
+
+.c-dashboard__alert--warning {
+  border-color: var(--color-warning-alpha-20);
+  background: var(--color-warning-alpha-05);
+}
+
+.c-dashboard__alert--success {
+  border-color: var(--color-success-alpha-20);
+  background: var(--color-success-alpha-10);
+}
+
+.c-dashboard__status-indicator {
+  background: var(--color-success-alpha-10);
+  border: 1px solid var(--color-success-alpha-20);
+  color: var(--color-success);
+  box-shadow: 0 0 8px var(--color-success-glow);
+}
+
+/* --------------------------------------------------------------------------
+ * 5. ADVANCED :has() SELECTOR SIMPLIFICATIONS
+ * -------------------------------------------------------------------------- */
+/* Elevate widget border when an internal action or download button is hovered */
+.c-dashboard__widget:has(.c-dashboard__widget-action--download:hover),
+.c-dashboard__widget:has(.c-dashboard__widget-action--history:hover) {
+  border-color: var(--border-color-hover);
+}
+
+/* Toolbar active state handling when search input is focused */
+.c-dashboard__toolbar:has(.c-dashboard__search-input:focus) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-glow);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. CONTAINER QUERY ADAPTATIONS
+ * -------------------------------------------------------------------------- */
+@container dashboard-widget (max-width: 400px) {
+  .c-dashboard__widget-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+  
+  .c-dashboard__widget-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@container dashboard-grid (max-width: 700px) {
+  .c-dashboard__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
