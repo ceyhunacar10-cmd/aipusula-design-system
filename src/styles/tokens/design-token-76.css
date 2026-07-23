@@ -1,0 +1,140 @@
+@layer components {
+  /* Ana Kapsayıcı: Isolation ile stacking context korunur */
+  .aip-auth-form {
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    width: 100%;
+    max-width: var(--size-auth-max);
+    padding: var(--spacing-8);
+    background-color: var(--surface-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Accessibility: Scoped Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .aip-auth-form,
+    .aip-auth-form * {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+
+  /* Form States */
+  .aip-auth-form[data-loading="true"] {
+    cursor: wait;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  .aip-auth-form[data-disabled="true"] {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* Header */
+  .aip-auth-form__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-4);
+    text-align: center;
+  }
+
+  .aip-auth-form__logo {
+    display: flex;
+    justify-content: center;
+  }
+
+  .aip-auth-form__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .aip-auth-form__description {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  /* Body */
+  .aip-auth-form__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .aip-auth-form__field-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  /* Meta Group: Remember & Forgot */
+  .aip-auth-form__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-4);
+    width: 100%;
+  }
+
+  .aip-auth-form__remember {
+    display: flex;
+    align-items: center;
+  }
+
+  .aip-auth-form__forgot {
+    font-size: var(--font-size-xs);
+  }
+
+  /* Error Area: Conditional Rendering Ready */
+  .aip-auth-form__error {
+    font-size: var(--font-size-xs);
+    color: var(--text-critical);
+    margin-top: var(--spacing-1);
+  }
+
+  /* Divider */
+  .aip-auth-form__divider {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-xs);
+  }
+
+  .aip-auth-form__divider::before,
+  .aip-auth-form__divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-subtle);
+  }
+
+  /* Social */
+  .aip-auth-form__social {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  /* Footer */
+  .aip-auth-form__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  /* Bottom Text */
+  .aip-auth-form__bottom {
+    text-align: center;
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    margin-top: var(--spacing-2);
+  }
+}

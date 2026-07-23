@@ -1,0 +1,22 @@
+@layer theme {
+  :root {
+    /* =========================================
+       05-SEMANTIC-INTERACTIVE.CSS
+       
+       Architecture: Semantic Interactive States.
+       Bu katman, tüm interaktif bileşenlerin (Button,
+       Checkbox, Select vb.) durum yönetimini 
+       Foundation token'larına map eder.
+       ========================================= */
+
+    /* Primary Interactive */
+    --interactive-primary:        var(--color-interactive-primary);
+    --interactive-primary-hover:  var(--color-interactive-primary-hover);
+    --interactive-primary-active: var(--color-interactive-primary-active);
+
+    /* Secondary Interactive */
+    --interactive-secondary:        var(--color-interactive-secondary);
+    --interactive-secondary-hover:  var(--color-interactive-secondary-hover);
+    --interactive-secondary-active: var(--color-interactive-secondary-active);
+  }
+}

@@ -1,0 +1,22 @@
+@layer components {
+  .aip-progress {
+    display: block;
+    width: 100%;
+  }
+
+  .aip-progress__track {
+    position: relative;
+    width: 100%;
+    height: var(--spacing-2);
+    border-radius: var(--radius-full);
+    background-color: var(--surface-secondary);
+    overflow: hidden;
+  }
+
+  .aip-progress__indicator {
+    height: 100%;
+    width: 0%;
+    background-color: var(--interactive-primary);
+    transition: width var(--duration-fast) var(--easing-standard);
+  }
+}

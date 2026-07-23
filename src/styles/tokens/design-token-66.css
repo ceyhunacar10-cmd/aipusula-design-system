@@ -1,0 +1,47 @@
+@layer components {
+  .aip-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background-color: var(--surface-secondary);
+    color: var(--text-secondary);
+    user-select: none;
+    vertical-align: middle;
+
+    /* Default Size (md) */
+    width: var(--size-avatar-md);
+    height: var(--size-avatar-md);
+
+    /* Size Variations */
+    &[data-size="xs"] { width: var(--size-avatar-xs); height: var(--size-avatar-xs); }
+    &[data-size="sm"] { width: var(--size-avatar-sm); height: var(--size-avatar-sm); }
+    &[data-size="lg"] { width: var(--size-avatar-lg); height: var(--size-avatar-lg); }
+    &[data-size="xl"] { width: var(--size-avatar-xl); height: var(--size-avatar-xl); }
+  }
+
+  .aip-avatar__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    transition: opacity var(--duration-fast) var(--easing-standard);
+
+    &[data-loading="true"] {
+      opacity: 0;
+    }
+  }
+
+  .aip-avatar__fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+}

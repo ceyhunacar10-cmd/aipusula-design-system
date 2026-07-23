@@ -1,0 +1,23 @@
+@layer theme {
+  :root {
+    /* =========================================
+       24. CHART TOKENS
+       ========================================= */
+
+    /* Chart Canvas & Structure Tokens */
+    --chart-background: var(--surface-default);
+    --chart-foreground: var(--text-primary);
+    --chart-grid-color: var(--border-subtle);
+    --chart-axis-color: var(--border-default);
+    --chart-label-color: var(--text-secondary);
+
+    /* Chart Tooltip Tokens */
+    --chart-tooltip-bg: var(--surface-elevated);
+    --chart-tooltip-fg: var(--text-primary);
+    --chart-tooltip-border: var(--border-default);
+
+    /* Chart Legend & Highlight Tokens */
+    --chart-legend-fg: var(--text-secondary);
+    --chart-highlight-color: var(--semantic-primary);
+  }
+}

@@ -1,0 +1,25 @@
+@layer theme {
+  :root {
+    /* =========================================
+       29. BRAND TOKENS
+       ========================================= */
+
+    /* Brand Surface & Structure Tokens */
+    --brand-surface-bg: var(--surface-default);
+    --brand-surface-fg: var(--text-primary);
+    --brand-border: var(--border-default);
+
+    /* Brand Identity & Visual Tokens */
+    --brand-logo-color: var(--text-primary);
+    --brand-accent-color: var(--semantic-primary);
+    --brand-highlight-color: var(--semantic-primary);
+
+    /* Brand Links & Interaction Tokens */
+    --brand-link-color: var(--semantic-primary);
+    --brand-link-hover-color: var(--semantic-primary);
+
+    /* Brand Badge Tokens */
+    --brand-badge-bg: var(--surface-muted);
+    --brand-badge-fg: var(--text-secondary);
+  }
+}

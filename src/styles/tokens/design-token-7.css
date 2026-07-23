@@ -1,0 +1,31 @@
+@layer theme {
+  :root {
+    /* =========================================
+       12. SEMANTIC TOKENS
+       ========================================= */
+
+    /* Semantic Core Layout & Surfaces */
+    --semantic-background: var(--surface-default);
+    --semantic-foreground: var(--text-primary);
+    --semantic-surface: var(--surface-subtle);
+    --semantic-card: var(--surface-elevated);
+    --semantic-popover: var(--surface-elevated);
+    --semantic-muted: var(--surface-muted);
+
+    /* Semantic Interactive & Brand Actions */
+    --semantic-accent: var(--color-neutral-100);
+    --semantic-primary: var(--color-brand-500);
+    --semantic-secondary: var(--color-neutral-100);
+    --semantic-destructive: var(--state-error-ring);
+
+    /* Semantic State Abstractions */
+    --semantic-success: var(--state-success-bg);
+    --semantic-warning: var(--state-warning-bg);
+    --semantic-info: var(--state-info-bg);
+
+    /* Semantic Form & Interactive Controls */
+    --semantic-border: var(--border-default);
+    --semantic-input: var(--border-default);
+    --semantic-ring: var(--focus-ring-color);
+  }
+}

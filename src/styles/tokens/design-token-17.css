@@ -1,0 +1,25 @@
+@layer theme {
+  :root {
+    /* =========================================
+       21. DATA DISPLAY TOKENS
+       ========================================= */
+
+    /* Table Component Tokens */
+    --data-display-table-bg: var(--surface-default);
+    --data-display-table-fg: var(--text-primary);
+    --data-display-table-border: var(--border-default);
+
+    /* Table Header Tokens */
+    --data-display-table-header-bg: var(--surface-subtle);
+    --data-display-table-header-fg: var(--text-secondary);
+
+    /* Table Row Interaction Tokens */
+    --data-display-table-row-hover-bg: var(--surface-interactive-hover);
+    --data-display-table-row-selected-bg: var(--surface-muted);
+    --data-display-table-row-selected-fg: var(--text-primary);
+
+    /* General Data Display Tokens */
+    --data-display-divider-color: var(--divider-color);
+    --data-display-empty-state-fg: var(--text-muted);
+  }
+}

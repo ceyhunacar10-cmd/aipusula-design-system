@@ -1,0 +1,21 @@
+@layer theme {
+  :root {
+    /* =========================================
+       9. OPACITY TOKENS
+       ========================================= */
+
+    --opacity-0: 0;      /* Fully transparent */
+    --opacity-5: 0.05;   /* Ultra subtle overlays */
+    --opacity-10: 0.1;   /* Subtle backgrounds */
+    --opacity-20: 0.2;   /* Light indicators */
+    --opacity-30: 0.3;   /* Faded borders */
+    --opacity-40: 0.4;   /* Disabled states */
+    --opacity-50: 0.5;   /* Standard overlays */
+    --opacity-60: 0.6;   /* Muted elements */
+    --opacity-70: 0.7;   /* Secondary content */
+    --opacity-80: 0.8;   /* Interactive feedback */
+    --opacity-90: 0.9;   /* High emphasis */
+    --opacity-95: 0.95;  /* Near opaque surfaces */
+    --opacity-100: 1;    /* Fully opaque */
+  }
+}

@@ -1,0 +1,67 @@
+@layer components {
+  /* 
+     Ana Kapsayıcı
+     'isolation: isolate' ile stacking context korunur.
+     Flex-wrap ile responsive yapı desteklenir.
+  */
+  .aip-filter-bar {
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3);
+    background-color: var(--surface-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+
+    /* State: Disabled */
+    &[data-disabled="true"] {
+      opacity: 0.6;
+      pointer-events: none;
+      filter: grayscale(0.5);
+    }
+  }
+
+  /* Mimari Bloklar */
+  .aip-filter-bar__start,
+  .aip-filter-bar__center,
+  .aip-filter-bar__end {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  /* 'End' grubu: Margin-left: auto ile sağa yaslanır */
+  .aip-filter-bar__end {
+    margin-left: auto;
+  }
+
+  /* Bileşen Elemanları */
+  .aip-filter-bar__label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    padding-right: var(--spacing-1);
+  }
+
+  .aip-filter-bar__divider {
+    width: 1px;
+    height: var(--spacing-6);
+    background-color: var(--border-subtle);
+    margin: 0 var(--spacing-1);
+  }
+
+  .aip-filter-bar__counter {
+    display: flex;
+    align-items: center;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+    background-color: var(--surface-secondary);
+    padding: var(--spacing-0-5) var(--spacing-2);
+    border-radius: var(--radius-full);
+  }
+}

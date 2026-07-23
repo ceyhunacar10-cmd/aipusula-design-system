@@ -1,0 +1,25 @@
+@layer theme {
+  :root {
+    /* =========================================
+       22. OVERLAY TOKENS
+       ========================================= */
+
+    /* Modal Overlay Tokens */
+    --overlay-modal-bg: var(--surface-elevated);
+    --overlay-modal-fg: var(--text-primary);
+    --overlay-modal-border: var(--border-default);
+
+    /* Popover Overlay Tokens */
+    --overlay-popover-bg: var(--surface-elevated);
+    --overlay-popover-fg: var(--text-primary);
+    --overlay-popover-border: var(--border-default);
+
+    /* Drawer Overlay Tokens */
+    --overlay-drawer-bg: var(--surface-elevated);
+    --overlay-drawer-fg: var(--text-primary);
+    --overlay-drawer-border: var(--border-default);
+
+    /* Backdrop Overlay Tokens */
+    --overlay-backdrop-bg: var(--backdrop-color);
+  }
+}

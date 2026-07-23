@@ -1,0 +1,31 @@
+@layer theme {
+  :root {
+    /* =========================================
+       17. FORM TOKENS
+       ========================================= */
+
+    /* Input Core State Tokens */
+    --form-input-bg: var(--surface-default);
+    --form-input-fg: var(--text-primary);
+    --form-input-border: var(--border-default);
+    --form-input-border-hover: var(--border-strong);
+    --form-input-border-focus: var(--border-interactive);
+    --form-input-placeholder: var(--placeholder-color);
+
+    /* Input Disabled State Tokens */
+    --form-input-disabled-bg: var(--surface-muted);
+    --form-input-disabled-fg: var(--text-disabled);
+    --form-input-disabled-border: var(--border-subtle);
+
+    /* Input Geometry & Focus Tokens */
+    --form-input-radius: var(--radius-md);
+    --form-input-padding: var(--spacing-3);
+    --form-input-ring: var(--focus-ring-color);
+
+    /* Form Typography & Feedback Tokens */
+    --form-label-color: var(--text-primary);
+    --form-helper-color: var(--text-muted);
+    --form-error-color: var(--state-error-fg);
+    --form-success-color: var(--state-success-fg);
+  }
+}

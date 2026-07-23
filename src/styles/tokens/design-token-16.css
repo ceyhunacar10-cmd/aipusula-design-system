@@ -1,0 +1,40 @@
+@layer theme {
+  :root {
+    /* =========================================
+       20. NAVIGATION TOKENS
+       ========================================= */
+
+    /* Navbar Navigation Tokens */
+    --nav-bar-bg: var(--surface-default);
+    --nav-bar-fg: var(--text-primary);
+    --nav-bar-border: var(--border-default);
+
+    /* Sidebar Navigation Tokens */
+    --nav-sidebar-bg: var(--surface-subtle);
+    --nav-sidebar-fg: var(--text-primary);
+    --nav-sidebar-border: var(--border-default);
+    --nav-sidebar-item-hover: var(--surface-interactive-hover);
+    --nav-sidebar-item-active: var(--surface-interactive-active);
+    --nav-sidebar-item-fg: var(--text-secondary);
+    --nav-sidebar-item-active-fg: var(--text-primary);
+
+    /* Tabs Navigation Tokens */
+    --nav-tabs-list-bg: var(--surface-muted);
+    --nav-tabs-trigger-fg: var(--text-secondary);
+    --nav-tabs-trigger-active-fg: var(--text-primary);
+    --nav-tabs-trigger-active-bg: var(--surface-elevated);
+
+    /* Breadcrumb Navigation Tokens */
+    --nav-breadcrumb-item-fg: var(--text-muted);
+    --nav-breadcrumb-item-active-fg: var(--text-primary);
+    --nav-breadcrumb-separator-fg: var(--icon-subtle);
+
+    /* Pagination Navigation Tokens */
+    --nav-pagination-item-bg: var(--surface-default);
+    --nav-pagination-item-fg: var(--text-primary);
+    --nav-pagination-item-border: var(--border-default);
+    --nav-pagination-item-hover-bg: var(--surface-interactive-hover);
+    --nav-pagination-item-active-bg: var(--semantic-primary);
+    --nav-pagination-item-active-fg: var(--text-inverse);
+  }
+}

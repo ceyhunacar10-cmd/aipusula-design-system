@@ -1,0 +1,44 @@
+@layer components {
+  .aip-badge {
+    /* 1. Structural Layout (Foundation-based) */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    padding: var(--spacing-0-5) var(--spacing-2);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-sm);
+    
+    /* 2. Semantic Default (Fallback) */
+    background-color: var(--surface-secondary);
+    color: var(--text-primary);
+  }
+
+  /* 3. Variant Mappings (Semantic Status Tokens) */
+  .aip-badge[data-variant="neutral"] {
+    background-color: var(--surface-secondary);
+    color: var(--text-secondary);
+  }
+
+  .aip-badge[data-variant="info"] {
+    background-color: var(--status-info-surface);
+    color: var(--status-info-text);
+  }
+
+  .aip-badge[data-variant="success"] {
+    background-color: var(--status-success-surface);
+    color: var(--status-success-text);
+  }
+
+  .aip-badge[data-variant="warning"] {
+    background-color: var(--status-warning-surface);
+    color: var(--status-warning-text);
+  }
+
+  .aip-badge[data-variant="error"] {
+    background-color: var(--status-error-surface);
+    color: var(--status-error-text);
+  }
+}

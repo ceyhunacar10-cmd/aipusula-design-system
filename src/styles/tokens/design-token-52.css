@@ -1,0 +1,17 @@
+@layer components {
+  @keyframes aip-spinner-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .aip-spinner {
+    display: inline-block;
+    width: var(--spacing-5);
+    height: var(--spacing-5);
+    border: var(--spacing-0-5) solid var(--border-subtle);
+    border-top: var(--spacing-0-5) solid var(--interactive-primary);
+    border-radius: var(--radius-full);
+    animation: aip-spinner-spin var(--duration-slow) var(--easing-linear) infinite;
+  }
+}

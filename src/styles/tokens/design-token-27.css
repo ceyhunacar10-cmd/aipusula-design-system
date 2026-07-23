@@ -1,0 +1,25 @@
+@layer theme {
+  :root {
+    /* =========================================
+       31. PRINT & EXPORT TOKENS
+       ========================================= */
+
+    /* Print Document Tokens */
+    --print-bg: var(--surface-default);
+    --print-fg: var(--text-primary);
+    --print-border: var(--border-default);
+
+    /* Export Surface Tokens */
+    --export-surface-bg: var(--surface-default);
+    --export-surface-fg: var(--text-primary);
+    --export-border: var(--border-default);
+
+    /* Report Header Tokens */
+    --report-header-bg: var(--surface-subtle);
+    --report-header-fg: var(--text-primary);
+
+    /* Watermark & Accent Tokens */
+    --watermark-color: var(--text-muted);
+    --export-accent-color: var(--semantic-primary);
+  }
+}

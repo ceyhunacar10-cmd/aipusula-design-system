@@ -1,0 +1,20 @@
+@layer theme {
+  :root {
+    /* =========================================
+       14. ANIMATION TOKENS
+       ========================================= */
+
+    /* Core Primitive Transitions */
+    --animation-fade: opacity var(--duration-normal) var(--ease-default);
+    --animation-scale: transform var(--duration-fast) var(--ease-out);
+    --animation-slide: transform var(--duration-normal) var(--ease-default);
+
+    /* Enterprise Component Animation Presets */
+    --animation-dialog: opacity var(--duration-normal) var(--ease-default), transform var(--duration-normal) var(--ease-default);
+    --animation-popover: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+    --animation-tooltip: opacity var(--duration-fast) var(--ease-default);
+    --animation-toast: transform var(--duration-normal) var(--ease-out), opacity var(--duration-normal) var(--ease-out);
+    --animation-accordion: height var(--duration-normal) var(--ease-in-out), opacity var(--duration-normal) var(--ease-in-out);
+    --animation-drawer: transform var(--duration-slow) var(--ease-out);
+  }
+}
